@@ -58,6 +58,7 @@ else {
       else await document.querySelector('.scene').requestFullscreen();
     } catch { full.title='Fullscreen is not available in this browser'; }
   });
+  $('exit-fullscreen').addEventListener('click',()=>{if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});});
   document.addEventListener('fullscreenchange',()=>full.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen'));
 }
 document.addEventListener('visibilitychange',()=>{
