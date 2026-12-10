@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191a18">
+  <meta name="description" content="An architectural clock that measures the day in light and shadow.">
+  <title>Chronoshade — Time, without telling time.</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/main.mjs"></script>
+</head>
+<body>
+  <main class="installation">
+    <header class="masthead">
+      <a class="wordmark" href="./" aria-label="Chronoshade home"><span class="mark" aria-hidden="true"></span>chronoshade<span class="period">.</span></a>
+      <span class="edition">An experiment in light</span>
+      <button id="fullscreen" class="quiet" type="button" aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+    </header>
+    <section class="gallery" aria-label="An architectural room illuminated by the passing day">
+      <div class="gallery-caption"><span>THE ROOM</span><span>Study of a single window</span></div>
+      <div class="scene">
+        <svg id="room" viewBox="0 0 1000 690" role="img" aria-labelledby="room-title room-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="room-title">The room</title>
+          <desc id="room-desc">A quiet plaster room with a tall window. Light and shadows change with the time of day.</desc>
+          <defs>
+            <linearGradient id="wall" x2=".9" y2="1"><stop id="wall-top" stop-color="#777369"/><stop id="wall-bottom" offset="1" stop-color="#4a4943"/></linearGradient>
+            <linearGradient id="left" x2="1" y2=".4"><stop id="left-dark" stop-color="#292d30"/><stop id="left-light" offset="1" stop-color="#55554e"/></linearGradient>
+            <linearGradient id="floor" x2=".2" y2="1"><stop id="floor-top" stop-color="#514d45"/><stop id="floor-bottom" offset="1" stop-color="#282b2b"/></linearGradient>
+            <linearGradient id="sky" x2="0" y2="1"><stop id="sky-top" stop-color="#293c5b"/><stop id="sky-bottom" offset="1" stop-color="#969a9c"/></linearGradient>
+            <radialGradient id="glow"><stop id="glow-color" stop-color="#ffddac" stop-opacity=".5"/><stop offset="1" stop-color="#ffddac" stop-opacity="0"/></radialGradient>
+            <linearGradient id="beam" x1="0" y1="0" x2=".6" y2="1"><stop id="beam-color" stop-color="#ffdfad" stop-opacity=".8"/><stop id="beam-end" offset="1" stop-color="#ffdfad" stop-opacity=".22"/></linearGradient>
+            <clipPath id="floor-clip"><path d="M188 468H812L1000 690H0Z"/></clipPath>
+            <clipPath id="window-clip"><rect x="328" y="112" width="206" height="292"/></clipPath>
+            <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+            <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+          </defs>
+          <path fill="url(#wall)" d="M188 42H812V468H188Z"/>
+          <path fill="url(#left)" d="M0 0L188 42V468L0 690Z"/>
+          <path id="right-wall" fill="#44443f" d="M812 42L1000 0V690L812 468Z"/>
+          <path id="ceiling" fill="#363936" d="M0 0H1000L812 42H188Z"/>
+          <path fill="url(#floor)" d="M188 468H812L1000 690H0Z"/>
+          <g opacity=".14" fill="none" stroke="#191b1b" stroke-width="1">
+            <path d="M188 468H812M124 544H876M64 614H936M0 689H1000M300 468L180 690M420 468L390 690M540 468L600 690M660 468L810 690"/>
+          </g>
+          <ellipse id="wall-glow" cx="444" cy="260" rx="330" ry="310" fill="url(#glow)" opacity=".2"/>
+          <path id="window-reveal" d="M306 94H550V424H306Z" fill="#282c2b"/>
+          <path id="window-sill" d="M306 424H550L534 404H328Z" fill="#7a7160"/>
+          <path id="window-jamb" d="M306 94L328 112V404L306 424Z" fill="#49463e"/>
+          <rect x="328" y="112" width="206" height="292" fill="url(#sky)"/>
+          <g clip-path="url(#window-clip)">
+            <g id="stars" fill="#e7e8df" opacity="0"><circle cx="348" cy="145" r="1.3"/><circle cx="493" cy="166" r="1.2"/><circle cx="379" cy="202" r="1"/><circle cx="518" cy="126" r=".9"/><circle cx="457" cy="132" r="1.5"/><circle cx="412" cy="176" r=".9"/><circle cx="512" cy="239" r="1"/></g>
+            <circle id="celestial" cx="440" cy="180" r="23" fill="#fff2cc"/>
+            <path id="distant-hills" fill="#424d50" opacity=".7" d="M328 355Q363 326 400 354T461 347T534 336V404H328Z"/>
+            <path id="near-hills" fill="#323d3e" opacity=".8" d="M328 382Q382 353 425 383T534 368V404H328Z"/>
+          </g>
+          <path id="window-frame" d="M328 112H534V404H328ZM431 112V404M328 258H534" stroke="#292c29" stroke-width="7" fill="none"/>
+          <g clip-path="url(#floor-clip)">
+            <g id="sunlight" opacity="0">
+              <polygon id="light-patch" fill="url(#beam)" filter="url(#soft)"/>
+              <polygon id="light-core" fill="url(#beam)" opacity=".67"/>
+              <path id="cross-shadow" stroke="#3a332d" stroke-width="6" opacity=".6" fill="none"/>
+            </g>
+          </g>
+          <g id="plinth">
+            <path id="plinth-top" fill="#7d786c" d="M695 442L752 442L773 463L713 463Z"/>
+            <path id="plinth-front" fill="#56564e" d="M713 463H773V530H713Z"/>
+            <path id="plinth-side" fill="#3d403d" d="M695 442L713 463V530L695 508Z"/>
+            <ellipse cx="735" cy="450" rx="13" ry="4" fill="#30322c" opacity=".4"/>
+            <path id="vase" d="M728 421Q721 430 724 443Q735 452 746 443Q749 430 742 421L740 410H730Z" fill="#87755e"/>
+            <path d="M735 410Q729 389 741 378M735 410Q747 399 753 396" fill="none" stroke="#6b7662" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <rect width="1000" height="690" filter="url(#grain)" opacity=".055" pointer-events="none" style="mix-blend-mode:soft-light"/>
+        </svg>
+        <div class="scene-vignette" aria-hidden="true"></div>
+      </div>
+      <div class="scene-footer"><span class="live-indicator" id="mode-label"><i></i> Local time</span><span id="phase" aria-live="polite">The quiet hours</span></div>
+    </section>
+    <section class="console" aria-label="Time controls">
+      <div class="intro"><h1>Time, without<br><em>telling time.</em></h1><p>Watch the room change as the day passes. Or move through the light at your own pace.</p></div>
+      <div class="controls">
+        <div class="control-heading"><label for="time">Move through the day</label><span id="mode-hint">Following your clock</span></div>
+        <input type="range" id="time" min="0" max="1439" value="720" step="1" aria-valuetext="Midday">
+        <div class="day-labels" aria-hidden="true"><span>Midnight</span><span>Dawn</span><span>Noon</span><span>Dusk</span><span>Midnight</span></div>
+        <div class="actions"><button id="live" type="button" class="primary" aria-pressed="true">Return to now</button><button id="play" type="button" class="secondary" aria-pressed="false"><span id="play-icon" aria-hidden="true">▷</span> <span id="play-label">Play the day</span></button></div>
+      </div>
+    </section>
+    <footer class="colophon"><span>CHRONOSHADE / A STUDY IN PASSING TIME</span><span>Light is an approximation, not a sundial.</span></footer>
+    <noscript><p class="noscript">Enable JavaScript to experience the changing light.</p></noscript>
+  </main>
+</body>
+</html>
